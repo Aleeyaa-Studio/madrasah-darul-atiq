@@ -112,6 +112,12 @@
   .support p { max-width: 560px; margin: 0 auto 22px; opacity: .88; }
   .support .eyebrow { color: #E9CF8E; }
 
+  /* Sejarah */
+  .timeline { list-style: none; max-width: 620px; margin: 0 auto 40px; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 22px 24px; }
+  .timeline li::before { content: ""; position: absolute; left: -8px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid #FBF8EF; }
+  .timeline .yr { display: block; font-family: var(--head); font-weight: 700; font-size: 20px; color: var(--green); line-height: 1.2; }
+  .timeline p { margin-top: 4px; }
   /* Tokoh */
   .people { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 22px; justify-content: center; }
   .tokoh { margin: 0; background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(0,0,0,.06); }
@@ -171,6 +177,7 @@
     <ul>
       <li><a href="#cawangan">Cawangan</a></li>
       <li><a href="#butiran">Lokasi &amp; Fasiliti</a></li>
+      <li><a href="#tokoh">Sejarah</a></li>
       <li><a href="#sokong">Sokong Kami</a></li>
     </ul>
     <a href="#butiran" class="btn btn-main" style="min-height:40px;padding:0 16px;font-size:14px">Hubungi</a>
@@ -212,13 +219,19 @@
 <section id="tokoh" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Tokoh Madrasah</span>
-      <h2>Pengasas &amp; Mudir</h2>
+      <span class="eyebrow">Sejak 1982</span>
+      <h2>Sejarah ringkas</h2>
     </div>
+    <ol class="timeline">
+      <li><span class="yr">1982</span><p>Ustaz Ghazali Hasbullah mengasaskan <b>Madrasah Darul Atiq</b> di Rasa, Selangor.</p></li>
+      <li><span class="yr">2009</span><p>Ustaz Ghazali kembali ke rahmatullah. <b>Ustaz Ahmad Rizam</b> meneruskan Madrasah Darul Atiq, bersama madrasah beliau sendiri, <b>Madrasah Raudhatul Ulum</b>.</p></li>
+      <li><span class="yr">2022</span><p>Seorang hamba Allah mewakafkan tanah di Kampung Gemuruh, Kuala Terengganu untuk pembinaan <b>Darul Atiq Dakwah Centre</b>.</p></li>
+      <li><span class="yr">29 Dis 2023</span><p>Bangunan masjid pertama di Darul Atiq Dakwah Centre siap dan dirasmikan oleh Ustaz Abdul Somad.</p></li>
+    </ol>
     <div class="people">
       <figure class="tokoh">
         <img src="img/pengasas.jpg" alt="Ustaz Ghazali Hasbullah" loading="lazy">
-        <figcaption><small>Pengasas Madrasah Darul Atiq</small><b>Ustaz Ghazali Hasbullah</b></figcaption>
+        <figcaption><small>Pengasas Madrasah Darul Atiq</small><b>Allahyarham Ustaz Ghazali Hasbullah</b></figcaption>
       </figure>
       <figure class="tokoh">
         <img src="img/mudir.jpg" alt="Ustaz Ahmad Rizam" loading="lazy">
