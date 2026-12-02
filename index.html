@@ -166,10 +166,10 @@
   .logo-sm { width: 40px; height: 40px; object-fit: contain; }
   .crest { width: 120px; height: 120px; margin: 0 auto 10px; border-radius: 28px; background: #FBF8EF; display: grid; place-items: center; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
   .crest img { width: 92px; height: 92px; object-fit: contain; }
-  .hero-id { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-bottom: 14px; }
+  .hero-id { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
   .hero-id img { width: 64px; height: 64px; object-fit: contain; flex: none; }
-  .hero .arabic { text-align: right; font-family: var(--arab); font-size: 30px; line-height: 1.3; margin: 0; color: var(--green); }
-  .arabic small { display: block; font-size: 18px; opacity: .8; }
+  .hero .arabic { text-align: right; font-family: var(--arab); font-size: 40px; line-height: 1.35; margin: 0; color: var(--green); word-spacing: .25em; }
+  .arabic small { display: block; font-size: 21px; opacity: .8; word-spacing: .2em; }
 
   /* Galeri */
   .gallery-box { grid-column: 1 / -1; }
@@ -187,7 +187,7 @@
   .lb figcaption { color: #fff; font-size: 15px; text-align: center; }
   .lb .lb-nav { display: flex; gap: 10px; justify-content: center; }
   .lb button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.08); color: #fff; font: 600 14px var(--sans); cursor: pointer; }
-  @media (max-width: 640px) { .gallery { grid-template-columns: repeat(2, 1fr); } .hero .arabic { font-size: 26px; } .hero-id img { width: 54px; height: 54px; } }
+  @media (max-width: 640px) { .gallery { grid-template-columns: repeat(2, 1fr); } .hero .arabic { font-size: 34px; } .hero .arabic small { font-size: 18px; } .hero-id img { width: 54px; height: 54px; } }
 
   footer { padding: 36px 0 30px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
   footer b { color: var(--ink); }
