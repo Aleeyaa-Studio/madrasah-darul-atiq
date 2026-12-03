@@ -153,8 +153,14 @@
   /* Pengenalan */
   .intro { max-width: 640px; margin: 0 auto 40px; font-size: 16.5px; line-height: 1.75; }
   .intro p + p { margin-top: 14px; }
-  .intro.bio { margin: 40px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 26px; box-shadow: 0 10px 26px rgba(0,0,0,.06); }
-  .intro.bio h3 { font-size: 24px; color: var(--green); margin-bottom: 10px; text-wrap: balance; }
+  .btn-profil { margin-top: 12px; min-height: 40px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--green); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+  .profil { margin: auto; width: min(92vw, 560px); max-height: 86vh; max-height: 86dvh; padding: 28px 24px 24px; border: 0; border-radius: 22px; background: #fff; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 24px 60px rgba(0,0,0,.3); line-height: 1.75; font-size: 16px; }
+  .profil::backdrop { background: rgba(10,30,22,.6); }
+  .profil img { display: block; width: 110px; height: 110px; margin: 0 auto 14px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--line); }
+  .profil h3 { font-size: 22px; color: var(--green); text-align: center; text-wrap: balance; margin-bottom: 14px; }
+  .profil p + p { margin-top: 12px; }
+  .profil .tutup { position: sticky; top: -14px; float: right; margin: -14px -10px 0 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
+  body:has(.profil[open]) { overflow: hidden; }
   .intro .doa { font-family: var(--head); font-style: italic; font-size: 20px; line-height: 1.5; color: var(--green); text-align: center; padding-top: 18px; border-top: 1px solid var(--line); margin-top: 22px; }
   /* Tokoh */
   .people { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 22px; justify-content: center; }
@@ -310,15 +316,17 @@
       </figure>
       <figure class="tokoh">
         <img src="img/mudir.jpg" alt="Ustaz Ahmad Rizam" loading="lazy">
-        <figcaption><small>Mudir ketiga-tiga madrasah</small><b>Ustaz Ahmad Rizam</b></figcaption>
+        <figcaption><small>Mudir ketiga-tiga madrasah</small><b>Ustaz Ahmad Rizam</b><button type="button" class="btn-profil" id="bukaProfil" aria-haspopup="dialog">Profil Ustaz</button></figcaption>
       </figure>
     </div>
-    <div class="intro bio">
-      <h3>Kenali Ustaz Ahmad Rizam</h3>
+    <dialog class="profil" id="profilUstaz" aria-labelledby="profilTajuk">
+      <button type="button" class="tutup" id="tutupProfil" aria-label="Tutup">&times;</button>
+      <img src="img/mudir.jpg" alt="" loading="lazy">
+      <h3 id="profilTajuk">Kenali Ustaz Ahmad Rizam</h3>
       <p>Ustaz Ahmad Rizam bin Ghazali dilahirkan pada 15 November 1969. Beliau berasal dari Bagan Datoh dan dibesarkan di Kuala Kubu Baru, Selangor. Beliau merupakan anak kepada Allahyarham Tuan Guru Ghazali Hasbullah dan pernah menuntut ilmu di Makkah serta di Derang, Kedah.</p>
       <p>Sejak tahun 1990-an, beliau aktif menyampaikan ceramah di masjid dan surau. Beliau telah memenuhi undangan ceramah di pelbagai negeri di Malaysia, termasuk Sabah dan Sarawak. Beliau juga pernah menyampaikan kuliah bulanan berkitab di Selangor, Kuala Lumpur, Pulau Pinang dan Terengganu.</p>
       <p>Dalam bidang pendidikan, beliau mengasaskan Madrasah Raudhatul Ulum di Ulu Rening, Selangor pada tahun 1998. Selain meneruskan usaha ayahandanya di Madrasah Darul Atiq, beliau turut mengasaskan Darul Atiq Dakwah Centre di Kuala Terengganu.</p>
-    </div>
+    </dialog>
   </div>
 </section>
 
@@ -568,6 +576,12 @@
     setTimeout(() => { b.textContent = "Salin"; }, 2000);
   });
   document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<script>
+(function(){var d=document.getElementById('profilUstaz');
+document.getElementById('bukaProfil').addEventListener('click',function(){d.showModal();d.scrollTop=0});
+document.getElementById('tutupProfil').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});})();
 </script>
 </body>
 </html>
